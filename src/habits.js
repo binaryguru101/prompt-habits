@@ -13,7 +13,7 @@ export const formatUses = (count) => (count === 1 ? 'once' : `${count} times`);
 const VARIABLES = [
   ['url', /https?:\/\/[^\s"'<>)]+/gu],
   // Single quotes must start and end outside words: contractions and suffixes are not delimiters.
-  ['text', /"[^"\n]+"|`[^`\n]+`|“[^”\n]+”|(?<![\p{L}\p{M}\p{N}_'])'(?:[^'\n]|(?<=[\p{L}\p{M}\p{N}])'(?=[\p{L}\p{M}\p{N}]))+'(?![\p{L}\p{M}\p{N}_'])/gu],
+  ['text', /"[^"\n]+"|`[^`\n]+`|‘(?:[^’\n]|(?<=[\p{L}\p{M}\p{N}])’(?=[\p{L}\p{M}\p{N}]))+’(?![\p{L}\p{M}\p{N}_])|«[^»\n]+»|„[^“\n]+“|“[^”\n]+”|(?<![\p{L}\p{M}\p{N}_'])'(?:[^'\n]|(?<=[\p{L}\p{M}\p{N}])'(?=[\p{L}\p{M}\p{N}]))+'(?![\p{L}\p{M}\p{N}_'])/gu],
   // Match a drive or UNC path before the filename alone can become a placeholder.
   ['path', /(?<![\p{L}\p{N}_/\\])(?:[A-Za-z]:[\\/]|\\\\[\p{L}\p{N}_.-]+\\)[\p{L}\p{M}\p{N}_.@/\\-]+(?<![.@])/gu],
   // Needs a leading slash, two slashes or a file extension, so that "and/or" stays text.
